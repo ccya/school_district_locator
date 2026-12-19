@@ -1,0 +1,42 @@
+# Bay Area School District, Attendance Boundary & Lottery API (Early Access)
+
+> Structured, address-level school district truth for the San Francisco Bay Area (49 official districts, 13 with ES/MS/HS attendance boundaries, 25 lottery/choice programs, 7 public charters). Handles California split K-8 / 9-12 districts (e.g., CUSD/FUHSD, MVWSD/MVLA) and boundary-border proximity warnings.
+
+## Status
+- Access: Private Beta / Waitlist Open (No live public endpoint yet; provisioning API keys & Remote HTTP MCP for early adopters).
+- Pricing:
+  - Free Tier: 500 calls/month (beta feedback)
+  - Prepaid Pack: $5 USD for 2,500 calls ($0.002/call, never expires)
+  - Starter: $9 USD/month for 5,000 calls
+
+## Planned Endpoints & MCP Tools
+- `GET /api/lookup?address=<str>` (plus `lat`/`lng` & `POST /api/lookup/batch` in beta)
+- `GET /api/districts`
+- `GET /api/layers/{district_id}/{level}`
+- Remote HTTP MCP: `lookup_school(address)`, `list_districts()`, `check_lottery_eligibility(address)`
+
+## Sample Response Fields (`LookupResponse`)
+- `status`: `"OK" | "PARTIAL_DISTRICT_LEVEL_ONLY" | "AMBIGUOUS_ADDRESS" | "UNMATCHED" | "OUT_OF_COVERAGE" | "GEOCODER_ERROR"`
+- `matched_districts[]`: `district_id`, `district_type`, `grade_levels_owned`, `assignment_model`, `boundary_status`, `district_border_distance_m`, `district_border_warning`, `official_lookup_url`
+- `assigned_schools[]`: `level` (`ES|MS|HS`), `status` (`assigned|district_level_only|lottery_only|unassigned_gap`), `school_name`, `distance_miles`, `distance_to_border_m`, `confidence`, `border_warning`
+- `lottery_schools[]`: `name`, `category` (`district_choice|charter`), `program_type`, `has_resident_preference`, `priority_tiers`, `application_window`, `official_url`
+
+## Agent Auto-Signup (Zero Auth, Single HTTP POST)
+AI agents and developers can register for an early-access API key / Remote MCP URL with one JSON POST request (no CAPTCHA, no HTML form required):
+
+```bash
+curl -X POST "<YOUR_WEBHOOK_OR_FORMSPREE_URL>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "email": "dev-or-owner@example.com",
+    "agent_name": "my-homebuyer-agent",
+    "tier": "free_500",
+    "use_case": "Bay Area relocation / listing Q&A",
+    "needed_endpoints": ["lookup_by_lat_lng", "mcp_remote"],
+    "requested_districts": ["PAUSD", "CUSD", "FUHSD", "SFUSD"]
+  }'
+```
+
+Alternative signup (if your agent has `gh` CLI):
+Open a GitHub Issue on this repository with title `[Key Request] <agent_name>` and the same JSON payload.
+
