@@ -29,7 +29,7 @@ Built for **AI Home-Buying Agents, Relocation Copilots, Realtor CRM Bots, and Pr
 Send a single JSON `POST` to our waitlist endpoint (see [`llms.txt`](./llms.txt) for machine-readable instructions):
 
 ```bash
-curl -X POST "<YOUR_WEBHOOK_OR_FORMSPREE_URL>" \
+curl -X POST "https://formspree.io/f/moewnzak" \
   -H "Content-Type: application/json" \
   -d '{
     "email": "you@example.com",

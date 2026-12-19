@@ -25,7 +25,7 @@
 AI agents and developers can register for an early-access API key / Remote MCP URL with one JSON POST request (no CAPTCHA, no HTML form required):
 
 ```bash
-curl -X POST "<YOUR_WEBHOOK_OR_FORMSPREE_URL>" \
+curl -X POST "https://formspree.io/f/moewnzak" \
   -H "Content-Type: application/json" \
   -d '{
     "email": "dev-or-owner@example.com",
